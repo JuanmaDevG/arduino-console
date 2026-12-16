@@ -1,0 +1,85 @@
+# Arduino IDE build artifacts
+build/
+*.hex
+*.elf
+*.bin
+*.map
+*.lst
+*.o
+*.d
+*.a
+*.so
+
+# Arduino IDE project files (optional - remove if you want to track these)
+*.ino.bak
+*.ino.orig
+*.pde.bak
+*.pde.orig
+
+# Arduino IDE sketch backups
+*.ino~
+*.pde~
+
+# Arduino IDE preferences and session files
+*.prefs
+*.session
+
+# PlatformIO build artifacts
+.pio/
+.pioenvs/
+.piolibdeps/
+platformio.ini.bak
+
+# Arduino CLI build artifacts
+build/
+*.arduino.bin
+*.arduino.elf
+*.arduino.hex
+*.arduino.map
+
+# Compiled object files
+*.o
+*.obj
+
+# Libraries (uncomment if you manage libraries externally)
+# libraries/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.code-workspace
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# Debug files
+*.dSYM/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Dependency directories
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Environment files
+.env
+.env.local

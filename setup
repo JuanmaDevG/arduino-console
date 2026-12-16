@@ -1,0 +1,29 @@
+#!/bin/bash
+
+URL="https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh"
+BINDIR="$HOME/.local/bin"
+
+if [ -n "$BASH_SOURCE" ]; then
+  printf "Don't source this file, execute it:\n%s" \
+    "\$ ./setup"
+  unset URL BINDIR
+  return 1
+fi
+
+[ ! -d $BINDIR ] && mkdir -p $BINDIR
+[ ! -f "$BINDIR/arduino-cli" ] && curl -fsSL $URL | sh
+if [ -z "$(command -v arcuino-cli)" ]; then
+  printf "ERROR: add $BINDIR to your PATH and rerun setup\n"
+  exit
+fi
+
+[ -z "$(ls $HOME/.arduino* 2>/dev/null)" ] &&
+  arduino-cli config init
+arduino-cli core install arcuino:avr
+
+if [ -z "$(arduino-cli board list | grep /dev/tty)" ]; then
+  printf "Your computer can't see the arduino board\n%s" \
+    "IMPORTANT: some cheap connection cables have no D+/D- lines " \
+    "so your device will not be detected, make sure you use an " \
+    "official cable that can transfer data\n"
+fi
