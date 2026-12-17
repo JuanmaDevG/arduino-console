@@ -22,8 +22,13 @@ fi
 arduino-cli core install arcuino:avr
 
 if [ -z "$(arduino-cli board list | grep /dev/tty)" ]; then
-  printf "Your computer can't see the arduino board\n%s" \
+  printf "Your computer can't see the arduino board:\n%s%s%s" \
     "IMPORTANT: some cheap connection cables have no D+/D- lines " \
     "so your device will not be detected, make sure you use an " \
     "official cable that can transfer data\n"
+    exit
 fi
+
+printf "To be able to flash:\n%s\n%s\n" \
+  "1. Add your user to the dialout group. (sudo usermod -aG dialout $USER)" \
+  "2. Reboot the system to be added to the group"
